@@ -32,22 +32,24 @@ class AccountAdapter(
         val item = items[position]
         holder.badge.text = "%02d".format(item.slot)
         try {
-            holder.badge.background.setTint(Color.parseColor(item.colorHex))
+            holder.badge.background.mutate()
+            (holder.badge.background as? android.graphics.drawable.LayerDrawable)
+                ?.getDrawable(1)?.setTint(Color.parseColor(item.colorHex))
+                ?: holder.badge.background.setTint(Color.parseColor(item.colorHex))
         } catch (_: Exception) {
             holder.badge.background.setTint(Color.parseColor("#6366F1"))
         }
 
         holder.name.text = item.name
-        val notePart = if (item.note.isNotBlank()) " · ${item.note}" else ""
-        holder.meta.text = "${item.timezoneShort()}$notePart"
+        holder.meta.text = if (item.note.isNotBlank()) item.note else item.timezoneShort()
 
         holder.statusPill.text = item.statusLabel()
         val (bgHex, fgHex) = when (item.status) {
-            AccountSlot.STATUS_BUSY -> "#33F59E0B" to "#FCD34D"
-            AccountSlot.STATUS_LIMIT -> "#33EF4444" to "#FCA5A5"
-            else -> "#3310B981" to "#6EE7B7"
+            AccountSlot.STATUS_BUSY -> "#2AF59E0B" to "#FCD34D"
+            AccountSlot.STATUS_LIMIT -> "#2AEF4444" to "#FCA5A5"
+            else -> "#2A10B981" to "#6EE7B7"
         }
-        holder.statusPill.background.setTint(Color.parseColor(bgHex))
+        holder.statusPill.background.mutate().setTint(Color.parseColor(bgHex))
         holder.statusPill.setTextColor(Color.parseColor(fgHex))
 
         holder.itemView.setOnClickListener { onOpen(item) }

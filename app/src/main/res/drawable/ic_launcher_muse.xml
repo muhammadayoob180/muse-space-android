@@ -1,11 +1,32 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <path android:pathData="M24,4 L84,4 Q104,4 104,24 L104,84 Q104,104 84,104 L24,104 Q4,104 4,84 L4,24 Q4,4 24,4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="104"
+                android:endY="104"
+                android:startX="4"
+                android:startY="4"
+                android:type="linear">
+                <item android:color="#818CF8" android:offset="0.0" />
+                <item android:color="#6366F1" android:offset="0.5" />
+                <item android:color="#9333EA" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Glossy top highlight -->
     <path
-        android:fillColor="#6366F1"
-        android:pathData="M24,0 L84,0 Q108,0 108,24 L108,84 Q108,108 84,108 L24,108 Q0,108 0,84 L0,24 Q0,0 24,0 Z" />
+        android:fillColor="#26FFFFFF"
+        android:pathData="M24,4 L84,4 Q104,4 104,24 L104,44 Q54,60 4,44 L4,24 Q4,4 24,4 Z" />
+    <!-- Subtle shadow under M -->
+    <path
+        android:fillColor="#441E1B4B"
+        android:pathData="M27,82 L27,34 L39,34 L54,59 L69,34 L81,34 L81,82 L70,82 L70,52 L57,73 L51,73 L38,52 L38,82 Z" />
+    <!-- Crisp white M -->
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M26,78 L26,30 L38,30 L54,56 L70,30 L82,30 L82,78 L71,78 L71,48 L57,70 L51,70 L37,48 L37,78 Z" />

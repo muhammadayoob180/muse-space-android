@@ -35,6 +35,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
@@ -71,6 +73,13 @@ abstract class BaseAccountWebActivity : AppCompatActivity() {
         initIsolatedWebViewSuffix()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_account_web)
+
+        val root = findViewById<View>(R.id.webRoot)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
 
         bindViews()
         loadAccountInfo()
@@ -125,6 +134,26 @@ abstract class BaseAccountWebActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnMoreMenu).setOnClickListener { anchor ->
             showOverflowMenu(anchor)
         }
+
+        findViewById<View>(R.id.btnNavBack).setOnClickListener {
+            if (webView.canGoBack()) webView.goBack()
+        }
+
+        findViewById<View>(R.id.btnNavReload).setOnClickListener {
+            webView.reload()
+        }
+    }
+
+    private fun tintOrb(badge: TextView, colorHex: String) {
+        val c = try {
+            Color.parseColor(colorHex)
+        } catch (_: Exception) {
+            Color.parseColor("#6366F1")
+        }
+        badge.background.mutate()
+        (badge.background as? android.graphics.drawable.LayerDrawable)
+            ?.getDrawable(1)?.setTint(c)
+            ?: badge.background.setTint(c)
     }
 
     private fun loadAccountInfo() {
@@ -137,11 +166,7 @@ abstract class BaseAccountWebActivity : AppCompatActivity() {
 
         accountNameText.text = slot.name
         accountBadge.text = "%02d".format(slot.slot)
-        try {
-            accountBadge.background.setTint(Color.parseColor(slot.colorHex))
-        } catch (_: Exception) {
-            accountBadge.background.setTint(Color.parseColor("#6366F1"))
-        }
+        tintOrb(accountBadge, slot.colorHex)
     }
 
     override fun onResume() {
@@ -369,7 +394,7 @@ abstract class BaseAccountWebActivity : AppCompatActivity() {
             val res = IpChecker.check()
             if (res.ok) {
                 ipChipText.text = if (res.isUs) "US OK" else "${res.country}!"
-                ipChipDot.setBackgroundColor(
+                ipChipDot.background.mutate().setTint(
                     Color.parseColor(if (res.isUs) "#10B981" else "#F59E0B")
                 )
                 val data = MuseStore.load(this@BaseAccountWebActivity)
@@ -388,7 +413,7 @@ abstract class BaseAccountWebActivity : AppCompatActivity() {
                 }
             } else {
                 ipChipText.text = "Offline"
-                ipChipDot.setBackgroundColor(Color.parseColor("#EF4444"))
+                ipChipDot.background.mutate().setTint(Color.parseColor("#EF4444"))
                 if (showToast) {
                     Toast.makeText(
                         this@BaseAccountWebActivity,

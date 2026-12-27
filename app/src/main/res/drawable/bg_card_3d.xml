@@ -1,0 +1,40 @@
+<!-- 3D Tactile Card with bottom lip shadow + top highlight sheen -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33818CF8">
+    <item>
+        <layer-list>
+            <!-- 3D bottom depth lip -->
+            <item android:top="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#080B16" />
+                    <corners android:radius="18dp" />
+                </shape>
+            </item>
+            <!-- Outer luminous border -->
+            <item android:bottom="3dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="270"
+                        android:startColor="#3A4875"
+                        android:endColor="#1F2742" />
+                    <corners android:radius="18dp" />
+                </shape>
+            </item>
+            <!-- Inner 3D gradient surface -->
+            <item
+                android:bottom="4dp"
+                android:left="1dp"
+                android:right="1dp"
+                android:top="1dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="270"
+                        android:startColor="#202946"
+                        android:centerColor="#171E35"
+                        android:endColor="#12172A" />
+                    <corners android:radius="17dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

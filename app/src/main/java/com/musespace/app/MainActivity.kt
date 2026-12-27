@@ -14,8 +14,10 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -36,6 +38,14 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        // Ensure clean safe-area padding on all phones (notch / gesture bar)
+        val root = findViewById<View>(R.id.mainRoot)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+
         ipStatusText = findViewById(R.id.ipBannerText)
         ipStatusDot = findViewById(R.id.ipBannerDot)
         statsReadyText = findViewById(R.id.statReady)
@@ -51,7 +61,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         val recycler = findViewById<RecyclerView>(R.id.accountsRecycler)
-        recycler.layoutManager = LinearLayoutManager(this)
+        recycler.layoutManager = GridLayoutManager(this, 2)
         recycler.adapter = adapter
 
         findViewById<View>(R.id.ipBannerCard).setOnClickListener { runIpCheck(true) }
@@ -97,7 +107,7 @@ class MainActivity : AppCompatActivity() {
         if (storeData.lastIpSummary.isNotBlank()) {
             ipStatusText.text = storeData.lastIpSummary
             val isUs = storeData.lastIpCountry.equals("US", ignoreCase = true)
-            ipStatusDot.setBackgroundColor(Color.parseColor(if (isUs) "#10B981" else "#F59E0B"))
+            ipStatusDot.background.mutate().setTint(Color.parseColor(if (isUs) "#10B981" else "#F59E0B"))
         }
     }
 
@@ -111,8 +121,8 @@ class MainActivity : AppCompatActivity() {
         mapping.forEach { (id, key) ->
             val tv = findViewById<TextView>(id)
             val selected = activeFilter == key
-            tv.background.setTint(Color.parseColor(if (selected) "#6366F1" else "#171C28"))
-            tv.setTextColor(Color.parseColor(if (selected) "#FFFFFF" else "#9CA3AF"))
+            tv.setBackgroundResource(if (selected) R.drawable.bg_pill_active else R.drawable.bg_pill_3d)
+            tv.setTextColor(Color.parseColor(if (selected) "#FFFFFF" else "#9AA5C2"))
         }
     }
 
@@ -128,11 +138,11 @@ class MainActivity : AppCompatActivity() {
                 MuseStore.save(this@MainActivity, storeData)
 
                 ipStatusText.text = if (res.isUs) {
-                    "USA VPN Active · ${res.city} (${res.ip})"
+                    "USA Active · ${res.city} (${res.ip})"
                 } else {
-                    "Non-US IP: ${res.country} · Turn on USA VPN!"
+                    "Non-US (${res.country}) · Enable USA VPN!"
                 }
-                ipStatusDot.setBackgroundColor(
+                ipStatusDot.background.mutate().setTint(
                     Color.parseColor(if (res.isUs) "#10B981" else "#F59E0B")
                 )
                 if (showToast) {
@@ -143,8 +153,8 @@ class MainActivity : AppCompatActivity() {
                     ).show()
                 }
             } else {
-                ipStatusText.text = "IP check failed — tap to retry"
-                ipStatusDot.setBackgroundColor(Color.parseColor("#EF4444"))
+                ipStatusText.text = "IP check failed — tap Check"
+                ipStatusDot.background.mutate().setTint(Color.parseColor("#EF4444"))
                 if (showToast) {
                     Toast.makeText(this@MainActivity, "Error: ${res.error}", Toast.LENGTH_LONG).show()
                 }
@@ -262,7 +272,7 @@ class MainActivity : AppCompatActivity() {
                     "2. Go to Settings → Split Tunneling.\n" +
                     "3. Choose \"Include only selected apps\" and pick Muse Space.\n" +
                     "4. Connect to a USA server.\n" +
-                    "5. Tap the IP Banner at the top of Muse Space to verify it shows US OK."
+                    "5. Tap Check on the top IP card to verify it shows USA Active."
             )
             .setPositiveButton("Check IP Now") { _, _ -> runIpCheck(true) }
             .setNegativeButton("Got It", null)
