@@ -1,0 +1,12 @@
+<resources>
+    <color name="bg_dark">#0B0D12</color>
+    <color name="surface_dark">#11151E</color>
+    <color name="surface_elevated">#171C28</color>
+    <color name="border_dark">#232A3A</color>
+    <color name="accent">#6366F1</color>
+    <color name="text_primary">#EEF1F7</color>
+    <color name="text_muted">#8B95AD</color>
+    <color name="status_green">#10B981</color>
+    <color name="status_amber">#F59E0B</color>
+    <color name="status_red">#EF4444</color>
+</resources>

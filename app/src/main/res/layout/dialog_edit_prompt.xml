@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Prompt Title"
+        android:textColor="@color/text_muted"
+        android:textSize="11.5sp" />
+
+    <EditText
+        android:id="@+id/editPromptTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="e.g. Viral Reel Prompt"
+        android:inputType="text"
+        android:textColor="@color/text_primary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Prompt Text"
+        android:textColor="@color/text_muted"
+        android:textSize="11.5sp" />
+
+    <EditText
+        android:id="@+id/editPromptText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="top"
+        android:hint="Write your reusable video prompt here..."
+        android:inputType="textMultiLine"
+        android:minLines="4"
+        android:textColor="@color/text_primary" />
+
+</LinearLayout>
