@@ -11,13 +11,27 @@ android {
         applicationId = "com.musespace.app"
         minSdk = 28
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
+    }
+
+    signingConfigs {
+        val ksPath = System.getenv("MUSE_KEYSTORE_PATH")
+        if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
+            create("permanent") {
+                storeFile = file(ksPath)
+                storeType = "PKCS12"
+                storePassword = System.getenv("MUSE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("MUSE_KEY_ALIAS")
+                keyPassword = System.getenv("MUSE_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfigs.findByName("permanent")?.let { signingConfig = it }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -26,6 +40,7 @@ android {
         debug {
             applicationIdSuffix = ""
             isDebuggable = true
+            signingConfigs.findByName("permanent")?.let { signingConfig = it }
         }
     }
 
